@@ -274,8 +274,8 @@ Sometimes there is no API, but the data are on a web page. __Web scraping__ read
 #| eval: false
 library(rvest)
 
-read_html("https://en.wikipedia.org/wiki/List_of_largest_cities") |>
-  html_element("table") |>
+read_html("https://en.wikipedia.org/wiki/List_of_largest_cities") |> 
+  html_element("table.wikitable") |>
   html_table()
 ```
 
