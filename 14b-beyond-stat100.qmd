@@ -1,0 +1,679 @@
+---
+title: "Everything I Haven't Taught You"
+subtitle: "STAT 100: what comes next"
+author: "Mine Doğucu"
+filters:
+  - quarto
+  - a11y-tables.lua
+execute:
+  echo: true
+format:
+  revealjs:
+    menu:
+      openButton: false
+    footer: |
+      <span id="menu-toggle-box"></span> [stat-100.com](https://stat-100.com)
+    code-line-numbers: false
+    slide-number: true
+    incremental: false
+    theme: [default, style.scss]
+    logo:
+      path: images/00-stat100-logo-square.png
+      alt: "STAT 100 course square logo"
+    transition: fade
+    width: 1280
+    height: 720
+    include-after-body: a11y-revealjs.html
+    title-slide-attributes:
+      data-background-image: "images/00-stat100-logo-rectangle.png"
+      data-background-size: 10%
+      data-background-position: 50% 85%
+      data-aria-label: "STAT 100 course logo"
+---
+
+<!--
+Lecture 14B (last lecture), 75 min. No new method to learn: a map of what
+comes after STAT 100. Mine adds her own talking points and detailed feedback.
+
+Plan (minutes):
+  Where you started + learning effort      10
+  Data visualization                        7
+  Getting and handling data                 7
+  Text data                                 5
+  Modeling (+ AI)                          14
+  Study design and causality                8
+  Ethics (+ AI)                             7
+  Communication                             6
+  Three ways to engage                      4
+  Dr. Dogucu's students (LinkedIn)          2
+  Close                                     2
+
+Links in this deck: class slides are linked as
+https://stat100-fa26.github.io/slides/<file>.html . Slides for 12A, 12B, 13A and
+14A were not yet posted when this was written. Links to check before class are
+marked "CHECK" in comments next to them. 13A (Working with AI) is not taught,
+so its ideas appear in the Modeling and Ethics sections.
+-->
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(bayesrules)
+library(qrcode)
+options(scipen = 999)
+
+source("R/plot-normal.R")
+
+green <- hds_colors[["green"]]
+pink <- hds_colors[["pink"]]
+
+theme_set(theme_minimal(base_size = 22))
+```
+
+# Where you started {.inverse background-color="#A51C30"}
+
+## Week 1: what you told us
+
+Before the first lecture, some of you told us you were worried about:
+
+- __Math.__ Being scared of math.
+- __Coding.__ Having no coding background.
+- __Technology.__ Some of you described yourselves as "technologically challenged."
+- __Time.__ Managing your time.
+
+. . .
+
+I said then: statistics is not math, but it does use math, like physics. And programming is not a prerequisite.
+
+## Where you are now
+
+```{r}
+#| echo: false
+#| fig-alt: "Scatter plot of bike rides in Washington D.C. against the feels-like temperature in degrees Fahrenheit, with one point per day. Weekdays are circles and weekend days are triangles. A solid line for weekdays and a dashed line for weekends both rise from left to right, so warmer days have more rides."
+#| fig-width: 10
+#| fig-height: 4
+#| out-width: "85%"
+ggplot(bikes, aes(x = temp_feel, y = rides, shape = weekend, linetype = weekend)) +
+  geom_point(alpha = 0.6, size = 2.5, color = "gray30") +
+  geom_smooth(method = "lm", se = FALSE, color = green, linewidth = 1.3) +
+  scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 17),
+                     labels = c("Weekday", "Weekend")) +
+  scale_linetype_discrete(labels = c("Weekday", "Weekend")) +
+  labs(x = "Feels-like temperature (°F)", y = "Rides per day",
+       shape = NULL, linetype = NULL)
+```
+
+You fit and evaluated regression models, __frequentist and Bayesian__, in R, in a Quarto document, on GitHub.
+
+## What you can do
+
+- __GitHub:__ commit, push, pull, and work with a team on the same repository
+- __R:__ wrangle, visualize, and model data
+- __Quarto:__ write a reproducible report that runs its own code
+- __Statistics:__ confidence intervals, credible intervals, regression, evaluating models
+- __A real project:__ your own question, data, analysis, and report
+
+
+## Time management
+
+Another worry in Week 1 was time.
+
+- When the project and homework piled up, I postponed a homework by one week.
+- The teaching team did their best to support you throughout the semester.
+
+. . .
+
+We said in Week 1: "We are here to help you on your __best__ days and your __worst__ days."
+
+## Learning effort
+
+```{r}
+#| echo: false
+#| fig-alt: "Four rectangles on a spectrum going from low effort on the left to excessive effort or overload on the right. The rectangles read Zone 1: Illusion of Competence, Zone 2: Shallow Learning, Zone 3: Desirable Difficulty (high effort, delayed gratification, durable knowledge), and Zone 4: Frustration and Overload."
+#| fig-align: center
+knitr::include_graphics("images/lec01b-learning-zones.png")
+```
+
+## Desirable difficulty
+
+In Week 1, I showed you this spectrum of learning effort. Zone 3, __desirable difficulty__, is where durable knowledge comes from.
+
+. . .
+
+I hope this course was challenging and stimulating enough.
+
+. . .
+
+I also hope you were not miserable, and that you enjoyed it.
+
+<small>Reference: Bjork & Bjork, "Making Things Hard on Yourself, But in a Good Way: Creating Desirable Difficulties to Enhance Learning." The link is on the Week 1 slide: [Learning Effort](https://stat100-fa26.github.io/slides/01b-intro-tools.html#/learning-effort).</small>
+
+# Data visualization {.inverse background-color="#A51C30"}
+
+## What you can do now
+
+We saw how to build plots with `ggplot2` and how to make them accessible with alt text, shapes, and direct labels, so they work for readers who cannot rely on color.
+
+. . .
+
+Where we saw this: [Data Visualization (3A)](https://stat100-fa26.github.io/slides/03a-visualize-data.html) and [Accessible Data Representations (3B)](https://stat100-fa26.github.io/slides/03b-represent-data.html).
+
+. . .
+
+There is much more to learn about visualizing data. Here are four ways to keep practicing.
+
+## TidyTuesday
+
+[TidyTuesday](https://github.com/rfordatascience/tidytuesday) is a weekly data project for the R community. Every Tuesday, a new dataset is posted. You make a visualization with it and share it.
+
+. . .
+
+- Free, public, and friendly.
+- You already know enough to start: load the data, wrangle it, and make a plot.
+- Many people post their code, so you can learn from it.
+
+## Nicola Rennie
+
+Nicola Rennie shares many data visualization projects, including TidyTuesday plots. See her [data visualisation projects](https://nrennie.rbind.io/data-viz-projects/) for how far `ggplot2` can go.
+
+. . .
+
+Plots can be beautiful __and__ honest. When you look at her work, look at the choices: title, labels, color, the story each plot tells.
+
+## What's Going On in This Graph?
+
+The New York Times Learning Network and the American Statistical Association publish a graph for students to examine. You look at it, and ask:
+
+- What do you notice?
+- What do you wonder?
+- What is going on in this graph?
+
+. . .
+
+[What's Going On in This Graph?](https://www.nytimes.com/column/whats-going-on-in-this-graph) has the archive and details. 
+
+## More data visualization?
+
+Winter break homework: pick one TidyTuesday dataset and make one plot.
+
+# Getting and handling data {.inverse background-color="#A51C30"}
+
+## What we learned
+
+- Importing and wrangling variables (`mutate()`, `case_when()`, `group_by()`, `summarize()`)
+- Wrangling datasets (joins)
+- Working with dates, factors, and strings
+- Keeping a project reproducible with Git and GitHub
+
+. . .
+
+Where we saw this: [4A](https://stat100-fa26.github.io/slides/04a-wrangle-variables.html), [5A](https://stat100-fa26.github.io/slides/05a-specific-variables.html), [5B](https://stat100-fa26.github.io/slides/05b-wrangle-datasets.html), [6A](https://stat100-fa26.github.io/slides/06a-reproducible-projects.html).
+
+. . .
+
+All of our data came as a file (a CSV or an Excel file). Much of real data does not.
+
+## Databases and SQL
+
+When data are too big or too important for one file, they live in a __database__ on a server, and you ask for what you need with a language called __SQL__.
+
+. . .
+
+You already know the ideas: SQL has verbs like `SELECT` (select columns), `WHERE` (filter rows), `GROUP BY` and `JOIN`.
+
+. . .
+
+The `dbplyr` package lets you write `dplyr` and translates it to SQL:
+
+```{r}
+#| eval: false
+library(DBI)
+library(dbplyr)
+
+con <- dbConnect(RSQLite::SQLite(), "my-database.sqlite")
+
+tbl(con, "rides") |>
+  filter(temp_feel > 80) |>
+  summarize(n = n())
+```
+
+## Learn SQL
+
+- [SQL Murder Mystery](https://mystery.knightlab.com/): solve a murder by writing SQL queries. Great for a first look.
+- [R for Data Science: Databases](https://r4ds.hadley.nz/databases.html): `DBI` and `dbplyr`, with examples. <!-- CHECK link -->
+
+## APIs
+
+An __API__ lets a program ask a website for data in a structured format, instead of you downloading a file.
+
+. . .
+
+```{r}
+#| eval: false
+library(httr2)
+
+request("https://api.open-meteo.com/v1/forecast") |>
+  req_url_query(latitude = 42.37, longitude = -71.11,
+                hourly = "temperature_2m") |>
+  req_perform() |>
+  resp_body_json()
+```
+
+. . .
+
+[Open-Meteo](https://open-meteo.com/en/docs) is a free weather API. The `httr2` package is one way to use an API from R. <!-- CHECK link and example -->
+
+## Web scraping
+
+Sometimes there is no API, but the data are on a web page. __Web scraping__ reads the page's HTML and pulls out the part you want.
+
+. . .
+
+```{r}
+#| eval: false
+library(rvest)
+
+read_html("https://en.wikipedia.org/wiki/List_of_largest_cities") |>
+  html_element("table") |>
+  html_table()
+```
+
+. . .
+
+::: {.stat-callout .discussion}
+**Discussion**
+
+Just because you can scrape a web page, should you? Why? Why not?
+:::
+
+## Learn more
+
+- [R for Data Science: Web scraping](https://r4ds.hadley.nz/webscraping.html), with `rvest`. <!-- CHECK link -->
+- Respect each site's terms of use and `robots.txt`.
+- Be careful with data about people. This connects to ethics, at the end of the lecture.
+
+# Text data {.inverse background-color="#A51C30"}
+
+## We learned `stringr`
+
+```{r}
+sentence <- "Statistics is the science of learning from data"
+
+str_to_lower(sentence)
+str_split(sentence, " ")[[1]]
+```
+
+. . .
+
+Where we saw this: [Dealing with Specific Types of Variables (5A)](https://stat100-fa26.github.io/slides/05a-specific-variables.html).
+
+## Text as data
+
+Text is data too. How would you analyze 10,000 reviews or speeches?
+
+```{r}
+tibble(text = sentence) |>
+  mutate(word = str_split(text, " ")) |>
+  unnest(word) |>
+  count(word, sort = TRUE)
+```
+
+. . .
+
+Split the text into words (__tokens__) and count them: the start of __text analysis__.
+
+## Where text analysis goes
+
+- __Word frequency:__ which words are used most?
+- __Sentiment:__ is the tone positive or negative?
+- __Topics:__ what are the common themes?
+- __Prediction:__ from text, predict spam, author, or rating.
+
+. . .
+
+The `tidytext` package makes these tidy. The book [Text Mining with R](https://www.tidytextmining.com/) is free online and builds on `dplyr` and `ggplot2`, which you know.
+
+# Modeling {.inverse background-color="#A51C30"}
+
+## What we have done
+
+- __Predict a number:__ simple and multiple linear regression (`lm()`)
+- __Classify yes or no:__ logistic regression (`glm()`)
+- __Both__ frequentist and Bayesian
+- __Always__ the same questions: how fair, how wrong, how accurate?
+
+. . .
+
+Where we saw this: Week 11 (simple linear regression), [12A](https://stat100-fa26.github.io/slides/12a-evaluation-mlr-frequentist.html), [12B](https://stat100-fa26.github.io/slides/12b-evaluation-mlr-bayesian.html), and [14A](https://stat100-fa26.github.io/slides/14a-logistic-regression.html).
+
+## Counts
+
+__Outcome:__ a count (0, 1, 2, ...). How many emails, goals, or accidents?
+
+. . .
+
+__Idea:__ it is like logistic regression. We keep the line, and change how the line connects to the outcome.
+
+$$\log(\text{average count}) = \beta_0 + \beta_1 x$$
+
+. . .
+
+In R: `glm(count ~ x, family = poisson)`. A new `family`. Everything else looks familiar.
+
+. . .
+
+__Read:__ [Bayes Rules! Chapter 12: Poisson & negative binomial regression](https://www.bayesrulesbook.com/chapter-12).
+
+## Multilevel models
+
+__Data come in groups:__ students in schools, patients in hospitals, rides on the same day.
+
+. . .
+
+__Idea:__ in 12A we asked, are the observations independent? When they are in groups, they are not. Multilevel (hierarchical) models give each group its own line, and let the groups learn from each other.
+
+. . .
+
+__Read:__ [Bayes Rules! Chapter 18: Non-normal hierarchical regression and classification](https://www.bayesrulesbook.com/chapter-18) (earlier chapters build up to it).
+
+## Time series
+
+__Data in order:__ daily rain, monthly sales, yearly temperature.
+
+. . .
+
+__Idea:__ today is not independent of yesterday. In 14A, rain today changed the odds of rain tomorrow. Time series models use the past to predict the future.
+
+. . .
+
+__Course:__ [STAT 131: Introduction to Time Series & Prediction](https://my.harvard.edu/course/STAT131/2027-Spring/Full-Term/001)
+
+__Read:__ [Forecasting: Principles and Practice](https://otexts.com/fpp3/) (free online). <!-- CHECK link -->
+
+## Unsupervised learning
+
+__No outcome variable.__ What groups do we see in the data? Which variables go together?
+
+. . .
+
+__Idea:__ so far we always had a $y$. __Clustering__ finds groups of similar rows. __Principal component analysis__ finds a few new variables that summarize many.
+
+. . .
+
+__Course:__ [STAT 185: Introduction to Unsupervised Learning](https://my.harvard.edu/course/STAT185/2026-Fall/Full-Term/001)
+
+__Read:__ [An Introduction to Statistical Learning](https://www.statlearning.com/), the chapter on unsupervised learning (free online). <!-- CHECK link -->
+
+## More modeling courses
+
+- [STAT 139: Introduction to Linear Models](https://my.harvard.edu/course/STAT139/2026-Fall/Full-Term/001): regression, in depth
+- [STAT 131: Introduction to Time Series & Prediction](https://my.harvard.edu/course/STAT131/2027-Spring/Full-Term/001)
+- [STAT 185: Introduction to Unsupervised Learning](https://my.harvard.edu/course/STAT185/2026-Fall/Full-Term/001)
+- [STAT 186: Introduction to Causal Inference](https://my.harvard.edu/course/STAT186/2027-Spring/Full-Term/001) (next section)
+
+## A chatbot is a model
+
+You type a question. A chatbot writes an answer __one word at a time__. At each step, it gives a probability to every word it could write next.
+
+. . .
+
+```{r}
+next_word <- tibble(
+  word = c("positive", "0.464", "statistically", "small", "causal"),
+  prob = c(0.40, 0.25, 0.20, 0.10, 0.05)
+)
+```
+
+```{r}
+#| echo: false
+set.seed(13)
+```
+
+```{r}
+sample(next_word$word, size = 5, replace = TRUE, prob = next_word$prob)
+```
+
+. . .
+
+<small>Made-up probabilities for "The slope of gestation is ___". The same question can get different answers.</small>
+
+## The same questions
+
+Large language models like chatbots are very large __neural networks__, a kind of model that learns patterns from huge amounts of data.
+
+- __How fair?__ Who wrote the training text? Who is missing?
+- __How wrong?__ They are confident even when wrong (hallucination).
+- __How accurate?__ Tested on benchmarks. Is that the testing data?
+
+. . .
+
+We did not have a lecture on AI, but these questions are the ones you already know. A model is a model. To see how neural networks work, try [3Blue1Brown's neural networks videos](https://www.3blue1brown.com/topics/neural-networks).
+
+# Study design and causality {.inverse background-color="#A51C30"}
+
+## We kept saying "not causal"
+
+Every time we fit a regression, we said:
+
+> This is an association. It does not show that $x$ causes $y$.
+
+. . .
+
+Why? And is there ever a way to learn about cause and effect?
+
+. . .
+
+Where we saw this: [Sampling and Study Design (7B)](https://stat100-fa26.github.io/slides/07b-sample-study.html).
+
+## Correlation is not causation
+
+Many things move together without one causing the other.
+
+. . .
+
+[Spurious Correlations](https://www.tylervigen.com/spurious-correlations) by Tyler Vigen collects funny examples, such as unrelated yearly numbers that happen to rise and fall together. <!-- CHECK link -->
+
+
+## Confounding
+
+A __confounding variable__ is related to both the explanatory variable and the outcome. It can make an association look like cause and effect.
+
+. . .
+
+In our models, adding a variable (like `raintoday`, or smoking in the babies data) helped us hold it constant. But we can only adjust for variables we measured.
+
+. . .
+
+Variables we did not measure can still be confounders.
+
+## Observational study or experiment?
+
+- __Observational study:__ we observe what happens. Groups form on their own. Association only.
+- __Randomized experiment:__ we assign who gets which treatment __at random__, so groups are alike on average, even on variables we did not measure.
+
+. . .
+
+Randomization is why a well-run experiment can show cause and effect. A/B tests at tech companies are experiments.
+
+## What would have happened?
+
+To know whether a treatment caused a change, we want to compare:
+
+- what happened to a person __with__ the treatment, and
+- what would have happened to the __same__ person __without__ it.
+
+. . .
+
+We can never see both. This is the __fundamental problem of causal inference__, and the field is about ways to work around it: randomization, careful design, and models.
+
+## Causal inference
+
+__Course:__ [STAT 186: Introduction to Causal Inference](https://my.harvard.edu/course/STAT186/2027-Spring/Full-Term/001)
+
+. . .
+
+__Read (free online):__
+
+- [Causal Inference: What If](https://miguelhernan.org/whatifbook) by Miguel Hernán and James Robins, from Harvard.
+
+. . .
+
+Why this matters: nearly every important question (does this medicine work? does this policy help?) is a causal question.
+
+# Ethics {.inverse background-color="#A51C30"}
+
+## How fair?
+
+In almost every lecture, we asked: __how fair is the model?__
+
+- Who collected the data, and for what purpose?
+- What is the impact on individuals and society?
+- What biases or power structures are baked in?
+
+. . .
+
+Where we saw this: [Accessible Data Representations (3B)](https://stat100-fa26.github.io/slides/03b-represent-data.html), [Sampling and Study Design (7B)](https://stat100-fa26.github.io/slides/07b-sample-study.html), [12A](https://stat100-fa26.github.io/slides/12a-evaluation-mlr-frequentist.html). <!-- CHECK: 12A link -->
+
+## Real examples
+
+- __Machine Bias.__ ProPublica analyzed a score used to predict whether defendants would commit another crime. Error rates differed by race. [Read the story](https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing).
+- __Gender Shades.__ Joy Buolamwini and Timnit Gebru tested commercial face-analysis software. It worked much worse for darker-skinned women. [Read the paper](https://proceedings.mlr.press/v81/buolamwini18a.html).
+
+. . .
+
+Both are about the questions you know: whose data, how accurate for whom, and what happens when the model is wrong.
+
+
+
+## AI and fairness
+
+AI chatbots are built from text and images that people wrote and made.
+
+::: {.stat-callout .discussion}
+**Discussion**
+
+- Whose writing is in the training data? Whose is missing?
+- Who checks what a chatbot tells you?
+- If you paste data about people into a chatbot, where does it go?
+:::
+
+## Learn more
+
+- [Data Feminism](https://data-feminism.mitpress.mit.edu/) by Catherine D'Ignazio and Lauren Klein, on power in data science. 
+- Algorithms of Oppression: How Search Engines Reinforce Racism by Safiya Noble
+- [Philosophy within Data Science Ethics Courses](https://www.tandfonline.com/doi/full/10.1080/26939169.2024.2394542)
+
+
+# Communication {.inverse background-color="#A51C30"}
+
+## Quarto
+
+You already write in Quarto. It also makes:
+
+- __Books.__ [R for Data Science](https://r4ds.hadley.nz/) is a Quarto book.
+- __Slides.__ These slides.
+- __Blogs and websites.__ This course's website.
+- __Reports and papers.__ Your project.
+
+. . .
+
+The [Quarto gallery](https://quarto.org/docs/gallery/) shows what is possible. <!-- CHECK link -->
+
+## Shiny and dashboards
+
+A __Shiny__ app is an interactive web page built from R. Users change inputs (a slider, a menu) and the plots and tables update.
+
+. . .
+
+- [Shiny gallery](https://shiny.posit.co/gallery/) for examples. <!-- CHECK link -->
+- [Mastering Shiny](https://mastering-shiny.org/) by Hadley Wickham, free online.
+
+. . .
+
+What would you build if your analysis could be a page that people interact with?
+
+## Communicating statistics
+
+Analyzing data is half the work. The other half is __explaining__ it to someone else.
+
+. . .
+
+In [Statistical Communication (13A)](https://stat100-fa26.github.io/slides/13a-statistical-communication.html), you explained a real study at the Thanksgiving table. Good statistical communication is
+
+__accurate__, __clear__, __honest about uncertainty__, and __respectful__.
+
+. . .
+
+A book, a blog, a dashboard, or a conversation: each one needs these four.
+
+# Ways to engage with statistics {.inverse background-color="#A51C30"}
+
+## Three ways
+
+1. __Statistics as your concentration and your job.__
+2. __Scholar/researcher who uses statistics a lot.__ A quantitative researcher in history, psychology, economics, medicine, biology, the social sciences, literature, and more.
+3. __Statistics consumer.__
+
+## Statistics consumer
+
+At the very least, you will meet statistics for the rest of your life.
+
+- Elections and polls
+- Medical tests and treatments
+- News about studies, graphs, and "risk"
+
+. . .
+
+Be a __statistically literate citizen__. You now know how to ask: How were the data collected? Is this an association or a cause? How big is the uncertainty?
+
+# STAT 100 community {.inverse background-color="#A51C30"}
+
+## Community
+
+> Once Dr. Dogucu's student, always Dr. Dogucu's student.
+
+You are my first cohort at Harvard. 
+
+. . .
+
+I would like to see you at my retirement party at Harvard, in 25 years, if I last that long.
+
+. . .
+
+Join the LinkedIn group.
+
+## LinkedIn group
+
+::: columns
+::: {.column width="55%"}
+Join us on LinkedIn: [linkedin.com/groups/40990130](https://www.linkedin.com/groups/40990130/)
+
+Share what you are doing, or ask for advice. Stay in touch.
+:::
+
+::: {.column width="45%"}
+```{r}
+#| echo: false
+#| fig-alt: "QR code that opens the Dr. Dogucu's students LinkedIn group, at linkedin.com/groups/40990130."
+#| fig-width: 4
+#| fig-height: 4
+#| out-width: "70%"
+#| fig-align: "center"
+qr_code("https://www.linkedin.com/groups/40990130/") |>
+  plot()
+```
+:::
+:::
+
+# Closing Remarks {.inverse background-color="#A51C30"}
+
+## Do not give up
+
+You started this semester worried about math, coding, technology, and time.
+
+You are finishing it with GitHub, R, Quarto, regression, and a real project.
+
+. . .
+
+__Do not give up on your statistics journey. This is just the beginning.__
