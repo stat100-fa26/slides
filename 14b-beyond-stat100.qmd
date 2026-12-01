@@ -666,6 +666,25 @@ qr_code("https://www.linkedin.com/groups/40990130/") |>
 :::
 :::
 
+# Acknowledgments {.inverse background-color="#A51C30"}
+
+## A big thanks to
+
+- Statistics Department staff who have done many things for this course behind the scenes. 
+
+. . .
+
+- Course assistants for opening my eyes to the students' side of things and supportive of you all.
+
+. . .
+
+- Julie Vu for answering all my teaching at Harvard questions and being a great supervisor to course assistants.
+
+. . .
+
+- You all for being amazing students and peers to others. 
+
+
 # Closing Remarks {.inverse background-color="#A51C30"}
 
 ## Do not give up
@@ -677,3 +696,10 @@ You are finishing it with GitHub, R, Quarto, regression, and a real project.
 . . .
 
 __Do not give up on your statistics journey. This is just the beginning.__
+
+
+# Happy Holidays {.inverse background-color="#A51C30"}
+
+After ggparty and final exam
+
+
