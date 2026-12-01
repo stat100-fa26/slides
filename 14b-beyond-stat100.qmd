@@ -39,6 +39,7 @@ Plan (minutes):
   Data visualization                        7
   Getting and handling data                 7
   Text data                                 5
+  Probability                               6
   Modeling (+ AI)                          14
   Study design and causality                8
   Ethics (+ AI)                             7
@@ -332,6 +333,66 @@ Split the text into words (__tokens__) and count them: the start of __text analy
 . . .
 
 The `tidytext` package makes these tidy. The book [Text Mining with R](https://www.tidytextmining.com/) is free online and builds on `dplyr` and `ggplot2`, which you know.
+
+# Probability {.inverse background-color="#A51C30"}
+
+## What we have done
+
+- __Basics:__ sample space, events, and the rules (complement, addition, independence)
+- __Random variables__ and their distributions, including the normal distribution as area under a curve
+- __Conditional probability:__ $P(A \mid B)$, and why the order matters
+- __Two definitions:__ frequentist (long-run proportion) and Bayesian (degree of belief, updated with data)
+- __Probability vs. likelihood:__ fix the parameter and vary the data, or fix the data and vary the parameter
+
+. . .
+
+Where we saw this: [Probability (8A)](https://stat100-fa26.github.io/slides/08a-handout-probability.html), [Normal Distribution and Likelihood (8B)](https://stat100-fa26.github.io/slides/08b-normal-likelihood.html).
+
+## Probability was everywhere
+
+- __p-value:__ $P(\text{data this extreme} \mid H_0)$. A conditional probability (9A).
+- __Posterior:__ $P(\pi \mid \text{data})$. A conditional probability with the order flipped (10A).
+- __Logistic regression:__ the model gives you a probability of rain for each day (14A).
+- __A chatbot:__ a probability for every possible next word.
+
+. . .
+
+We learned enough probability to __use__ statistics. A whole field studies probability itself.
+
+## What we have not done
+
+- __Bayes' rule:__ the formula that flips $P(A \mid B)$ into $P(B \mid A)$
+- __Counting:__ how many ways can something happen?
+- __Named distributions:__ binomial, Poisson, and more
+- __Expected value and variance:__ the rules behind the mean and standard deviation
+- __Several random variables together:__ joint distributions, independence, correlation
+- __Why things work:__ the law of large numbers and the central limit theorem
+- __Simulation and Markov chains:__ how `stan_glm()` draws its posterior
+
+
+## STAT 110: Introduction to Probability
+
+Remember the quote on the 8A handout?
+
+> "Conditioning is the soul of statistics."
+>
+> Joe Blitzstein
+
+. . .
+
+He teaches [STAT 110: Introduction to Probability](https://stat110.hsites.harvard.edu/) here at Harvard. It is a big, popular course, and it covers most of the "not done" list.
+
+. . .
+
+- Expect to use calculus. <!-- CHECK prerequisites and the term it is offered next -->
+- Probability is the foundation for STAT 111 (inference), STAT 139, STAT 131, and STAT 186.
+
+## Learn probability on your own
+
+- [__Introduction to Probability__](http://probabilitybook.net) by Joe Blitzstein and Jessica Hwang, the STAT 110 book. The second edition is free online.
+- [Bayes Rules! Chapter 2: Bayes' Rule](https://www.bayesrulesbook.com/chapter-2), which you can read now.
+- [Seeing Theory](https://seeing-theory.brown.edu/), a visual, interactive introduction to probability and statistics from Brown University.
+
 
 # Modeling {.inverse background-color="#A51C30"}
 
@@ -699,6 +760,6 @@ __Do not give up on your statistics journey. This is just the beginning.__
 
 # Happy Holidays {.inverse background-color="#A51C30"}
 
-After ggparty and final exam
+After ggparty and the final exam
 
 
