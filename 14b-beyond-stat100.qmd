@@ -1,6 +1,5 @@
 ---
-title: "Everything I Haven't Taught You"
-subtitle: "What Comes After STAT 100"
+title: "Moving Beyond STAT 100"
 author: "Mine Doğucu"
 filters:
   - quarto
