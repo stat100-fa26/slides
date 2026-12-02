@@ -2,6 +2,9 @@
 title: "Introduction to STAT 100 and the Toolkit"
 subtitle: "Hello R, Quarto, and Git/GitHub"
 author: "Mine Doğucu"
+filters:
+  - quarto
+  - a11y-tables.lua
 execute:
   echo: true
 format:
@@ -20,8 +23,9 @@ format:
     transition: fade
     width: 1280
     height: 720
+    include-after-body: a11y-revealjs.html
     title-slide-attributes: 
-      data-background-image: "images/stat100-logo-rectangle.png"
+      data-background-image: "images/00-stat100-logo-rectangle.png"
       data-background-size: 10%
       data-background-position: 50% 85%
       data-aria-label: "STAT 100 course logo"
@@ -47,7 +51,7 @@ library(stringr)
 
 # Introduction to People {.inverse background-color="#A51C30"}
 
-## Hello 👋
+## Hello <span aria-hidden="true">👋</span>
 
 Mine Dogucu
 
@@ -300,7 +304,7 @@ You may consider sharing some or all of the following:
 Some good news: 
 
 Statistics is not math but it does use math - like physics.   
-We do not have problem sets - we have homework assignments. 😊
+We do not have problem sets - we have homework assignments. <span aria-hidden="true">😊</span>
 
 ## Other Concerns
 
@@ -690,7 +694,7 @@ If you would like to print or save pdf version of the slides then press M in you
 
 
 I will demo live in class but [a video](https://harvard.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=a253d36c-4dab-4796-a864-b4b50140bb85) is provided to you to review after class.
-Our lecture hall does not have recording software. 😭
+Our lecture hall does not have recording software. <span aria-hidden="true">😭</span>
 
 ## Code from demo
 

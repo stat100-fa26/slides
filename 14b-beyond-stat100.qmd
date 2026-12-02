@@ -30,30 +30,6 @@ format:
       data-aria-label: "STAT 100 course logo"
 ---
 
-<!--
-Lecture 14B (last lecture), 75 min. No new method to learn: a map of what
-comes after STAT 100. Mine adds her own talking points and detailed feedback.
-
-Plan (minutes):
-  Where you started + learning effort      10
-  Data visualization                        7
-  Getting and handling data                 7
-  Text data                                 5
-  Probability                               6
-  Modeling (+ AI)                          14
-  Study design and causality                8
-  Ethics (+ AI)                             7
-  Communication                             6
-  Three ways to engage                      4
-  Dr. Dogucu's students (LinkedIn)          2
-  Close                                     2
-
-Links in this deck: class slides are linked as
-https://stat100-fa26.github.io/slides/<file>.html . Slides for 12A, 12B, 13A and
-14A were not yet posted when this was written. Links to check before class are
-marked "CHECK" in comments next to them. 13A (Working with AI) is not taught,
-so its ideas appear in the Modeling and Ethics sections.
--->
 
 ```{r}
 #| echo: false
@@ -291,7 +267,7 @@ tbl(con, "rides") |>
 ## Learn SQL
 
 - [SQL Murder Mystery](https://mystery.knightlab.com/): solve a murder by writing SQL queries. Great for a first look.
-- [R for Data Science: Databases](https://r4ds.hadley.nz/databases.html): `DBI` and `dbplyr`, with examples. <!-- CHECK link -->
+- [R for Data Science: Databases](https://r4ds.hadley.nz/databases.html): `DBI` and `dbplyr`, with examples.
 
 ## APIs
 
@@ -312,7 +288,7 @@ request("https://api.open-meteo.com/v1/forecast") |>
 
 . . .
 
-[Open-Meteo](https://open-meteo.com/en/docs) is a free weather API. The `httr2` package is one way to use an API from R. <!-- CHECK link and example -->
+[Open-Meteo](https://open-meteo.com/en/docs) is a free weather API. The `httr2` package is one way to use an API from R.
 
 ## Web scraping
 
@@ -339,7 +315,7 @@ Just because you can scrape a web page, should you? Why? Why not?
 
 ## Learn more
 
-- [R for Data Science: Web scraping](https://r4ds.hadley.nz/webscraping.html), with `rvest`. <!-- CHECK link -->
+- [R for Data Science: Web scraping](https://r4ds.hadley.nz/webscraping.html), with `rvest`.
 - Respect each site's terms of use and `robots.txt`.
 - Be careful with data about people. This connects to ethics, at the end of the lecture.
 
@@ -434,7 +410,7 @@ He teaches [STAT 110: Introduction to Probability](https://stat110.hsites.harvar
 
 . . .
 
-- Expect to use calculus. <!-- CHECK prerequisites and the term it is offered next -->
+- Expect to use calculus.
 - Probability is the foundation for STAT 111 (inference), STAT 139, STAT 131, and STAT 186.
 
 ## Learn probability on your own
@@ -499,7 +475,7 @@ __Idea:__ today is not independent of yesterday. In 14A, rain today changed the 
 
 __Course:__ [STAT 131: Introduction to Time Series & Prediction](https://my.harvard.edu/course/STAT131/2027-Spring/Full-Term/001)
 
-__Read:__ [Forecasting: Principles and Practice](https://otexts.com/fpp3/) (free online). <!-- CHECK link -->
+__Read:__ [Forecasting: Principles and Practice](https://otexts.com/fpp3/) (free online).
 
 ## Unsupervised learning
 
@@ -513,7 +489,7 @@ __Idea:__ so far we always had a $y$. __Clustering__ finds groups of similar row
 
 __Course:__ [STAT 185: Introduction to Unsupervised Learning](https://my.harvard.edu/course/STAT185/2026-Fall/Full-Term/001)
 
-__Read:__ [An Introduction to Statistical Learning](https://www.statlearning.com/), the chapter on unsupervised learning (free online). <!-- CHECK link -->
+__Read:__ [An Introduction to Statistical Learning](https://www.statlearning.com/), the chapter on unsupervised learning (free online).
 
 ## More modeling courses
 
@@ -582,7 +558,7 @@ Many things move together without one causing the other.
 
 . . .
 
-[Spurious Correlations](https://www.tylervigen.com/spurious-correlations) by Tyler Vigen collects funny examples, such as unrelated yearly numbers that happen to rise and fall together. <!-- CHECK link -->
+[Spurious Correlations](https://www.tylervigen.com/spurious-correlations) by Tyler Vigen collects funny examples, such as unrelated yearly numbers that happen to rise and fall together.
 
 
 ## Confounding
@@ -643,7 +619,7 @@ In almost every lecture, we asked: __how fair is the model?__
 
 . . .
 
-Where we saw this: [Accessible Data Representations (3B)](https://stat100-fa26.github.io/slides/03b-represent-data.html), [Sampling and Study Design (7B)](https://stat100-fa26.github.io/slides/07b-sample-study.html), [12A](https://stat100-fa26.github.io/slides/12a-evaluation-mlr-frequentist.html). <!-- CHECK: 12A link -->
+Where we saw this: [Accessible Data Representations (3B)](https://stat100-fa26.github.io/slides/03b-represent-data.html), [Sampling and Study Design (7B)](https://stat100-fa26.github.io/slides/07b-sample-study.html), [12A](https://stat100-fa26.github.io/slides/12a-evaluation-mlr-frequentist.html).
 
 ## Real examples
 
@@ -688,7 +664,7 @@ You already write in Quarto. It also makes:
 
 . . .
 
-The [Quarto gallery](https://quarto.org/docs/gallery/) shows what is possible. <!-- CHECK link -->
+The [Quarto gallery](https://quarto.org/docs/gallery/) shows what is possible.
 
 ## Shiny and dashboards
 
@@ -696,7 +672,7 @@ A __Shiny__ app is an interactive web page built from R. Users change inputs (a 
 
 . . .
 
-- [Shiny gallery](https://shiny.posit.co/gallery/) for examples. <!-- CHECK link -->
+- [Shiny gallery](https://shiny.posit.co/gallery/) for examples.
 - [Mastering Shiny](https://mastering-shiny.org/) by Hadley Wickham, free online.
 
 . . .

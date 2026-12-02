@@ -2,6 +2,9 @@
 title: "Lecture Title"
 subtitle: "Subtitle"
 author: "Mine Doğucu"
+filters:
+  - quarto
+  - a11y-tables.lua
 format:
   revealjs:
     menu:
@@ -13,13 +16,14 @@ format:
     incremental: false
     theme: [default, style.scss]
     logo: 
-      path: images/stat100-logo-square.png
+      path: images/00-stat100-logo-square.png
       alt: "STAT 100 course square logo"
     transition: fade
     width: 1280
     height: 720
+    include-after-body: a11y-revealjs.html
     title-slide-attributes: 
-      data-background-image: "images/stat100-logo-rectangle.png"
+      data-background-image: "images/00-stat100-logo-rectangle.png"
       data-background-size: 10%
       data-background-position: 50% 85%
       data-aria-label: "STAT 100 course logo"

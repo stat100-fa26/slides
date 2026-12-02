@@ -495,7 +495,7 @@ Group days into humidity bins and compare the __proportion__ of rainy next days 
 
 ```{r}
 #| echo: false
-#| fig-alt: "Chart of humidity bins on the horizontal axis and the proportion of days with rain the next day on the vertical axis. Triangles mark the observed proportions in each bin and a solid curve marks the model's predicted probabilities. The triangles follow the curve closely, with more scatter at the highest humidity where there are fewer days."
+#| fig-alt: "Humidity bins on the horizontal axis and the proportion of days with rain the next day on the vertical axis. Triangles mark the observed proportions in each bin and a solid curve marks the model's predicted probabilities. The triangles follow the curve closely, with more scatter at the highest humidity where there are fewer days."
 #| fig-width: 10
 #| fig-height: 4
 #| out-width: "100%"

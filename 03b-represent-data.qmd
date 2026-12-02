@@ -1,6 +1,9 @@
 ---
 title: "Accessible Data Representations"
 author: "Mine Doğucu"
+filters:
+  - quarto
+  - a11y-tables.lua
 execute:
   echo: true
 format:
@@ -19,8 +22,9 @@ format:
     transition: fade
     width: 1280
     height: 720
+    include-after-body: a11y-revealjs.html
     title-slide-attributes: 
-      data-background-image: "images/stat100-logo-rectangle.png"
+      data-background-image: "images/00-stat100-logo-rectangle.png"
       data-background-size: 10%
       data-background-position: 50% 85%
       data-aria-label: "STAT 100 course logo"
@@ -147,8 +151,6 @@ improved_bar_plot
 #| label: fig-colors
 #| fig-alt: "Color palette display arranged in a 3-by-3 grid of colored squares. Each square is labeled with a named color, including lightcyan3, grey25, peachpuff, chartreuse3, khaki1, hotpink, cornsilk2, lavenderblush, and purple3."
 #| fig-cap: "Nine colors randomly selected from R colors as listed by the `colors()` function"
-# Code mostly from Gemini
-
 set.seed(26534) 
 
 random_colors <- sample(colors(), 9)
@@ -490,7 +492,7 @@ The video shows printing of a tactile boxplot that one can touch using a Swell m
 
 <center>
 
-<iframe  width="560" height="315" src="https://www.youtube.com/embed/ClI555l4Z1M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe  width="560" height="315" src="https://www.youtube.com/embed/ClI555l4Z1M" title="Video: printing a tactile boxplot with a Swell machine (data tactualization)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 </center>
 

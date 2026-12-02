@@ -1,35 +1,35 @@
 /*-- scss:defaults --*/
 
 // ==========================================
-// 1. Google Font Imports for Accessibility
+// 1. Fonts
 // ==========================================
-// Using Atkinson Hyperlegible for ultimate distinction of similar characters (great for stats!)
-// and Source Code Pro for clean monospace formatting.
+// Atkinson Hyperlegible has distinct letterforms (helpful for similar
+// characters); Source Code Pro is used for code.
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap');
 
 // Font variables
 $font-family-sans-serif: 'Atkinson Hyperlegible', sans-serif !default;
 $font-family-monospace: 'Source Code Pro', monospace !default;
 
-// Color Palette (WCAG AA & AAA Compliant)
+// Color palette (text colors meet WCAG AA contrast, 4.5:1)
 $harvard-crimson: #A51C30;
-$body-bg: #F9F9FB !default;           // Soft off-white to reduce ocular fatigue
-$body-color: #1E1E1E !default;        // High contrast charcoal (WCAG AAA compliant)
-$text-muted: #595959 !default;
+$body-bg: #F9F9FB !default;           // Off-white background
+$body-color: #1E1E1E !default;        // Charcoal text (15.9:1 on the background)
+$text-muted: #595959 !default;          // 6.7:1 on the background
 
 $presentation-heading-font: 'Atkinson Hyperlegible', sans-serif !default;
 $presentation-heading-color:$harvard-crimson !default;
 $presentation-slide-text-align: left !default;
 
-// Structure & Transitions
+// Borders
 $border-color: #E2E8F0 !default;
 
 /*-- scss:rules --*/
 
 // ==========================================
-// 2. Full-Bleed Crimson Inverse Slides
+// 2. Crimson inverse slides
 // ==========================================
-// Any slide marked with {.inverse} will cleanly invert all content
+// A slide marked {.inverse} uses white text on a crimson background
 .reveal .slides section.inverse {
   color: #FFFFFF !important;
   display: flex !important;
@@ -41,7 +41,7 @@ $border-color: #E2E8F0 !default;
 
   h1, h2, h3 {
     color: #FFFFFF !important;
-    font-size: 3.2em !important; // Fits beautifully like r-fit-text
+    font-size: 3.2em !important; // Large heading, similar to r-fit-text
     font-weight: 700 !important;
     line-height: 1.1 !important;
     margin: 0 !important;
@@ -50,13 +50,13 @@ $border-color: #E2E8F0 !default;
   }
 
   p, span, li, a {
-    color: #F8D7DA !important; // Accessible soft cream/pink accent color on Crimson
+    color: #F8D7DA !important; // Light pink on crimson (5.6:1)
     font-size: 1.2em;
     margin-top: 1.5rem;
   }
 }
 
-// Dynamically hide logo, footer, and slide number ONLY when an inverse slide is active (.present)
+// Hide the logo, footer and slide number while an inverse slide is shown
 .reveal:has(section.inverse.present) {
   .slide-logo {
     display: none !important;
@@ -70,14 +70,14 @@ $border-color: #E2E8F0 !default;
 }
 
 // ==========================================
-// 3. Main Title Slide & Logo Styling
+// 3. Title slide and logo
 // ==========================================
-// Hide the small global corner logo only on the main title slide
+// Hide the corner logo on the title slide
 .reveal.slide-1 .slide-logo {
   display: none !important;
 }
 
-// Center and scale a massive logo specifically for the Title Slide
+// Center the title slide content
 .reveal .title-slide {
   text-align: center !important;
   display: flex !important;
@@ -85,7 +85,7 @@ $border-color: #E2E8F0 !default;
   justify-content: center !important;
   align-items: center !important;
 
-  // Custom logo wrapper to be placed in your Quarto YAML/Markdown
+  // Optional logo class for the title slide
   .title-brand-logo {
     display: block;
     max-height: 140px;
@@ -108,19 +108,19 @@ $border-color: #E2E8F0 !default;
 }
 
 // ==========================================
-// 4. Accessible Callout Boxes (with SVGs)
+// 4. Callout boxes (with icons)
 // ==========================================
-// Base style for our modern, box-shadowed callout cards
+// Base style for callout boxes
 .stat-callout {
   position: relative;
-  display: block;                  // Block layout allows natural paragraph stacking
+  display: block;
   border-radius: 8px;
-  padding: 20px 20px 20px 55px;   // Clearance on left for the absolute positioned icon
+  padding: 20px 20px 20px 55px;   // Room on the left for the icon
   margin: 1.5rem 0;
   border: 1px solid transparent;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 
-  // Accessible Icon element using absolutely positioned pseudo-element
+  // Icon (decorative; the callout title carries the meaning)
   &::before {
     content: "";
     position: absolute;
@@ -133,14 +133,13 @@ $border-color: #E2E8F0 !default;
     background-position: center;
   }
 
-  // Content styling
   p {
-    margin: 0 0 0.8rem 0;          // Vertical margin spacing for multi-paragraph markdown
+    margin: 0 0 0.8rem 0;
     font-size: 0.95em;
     line-height: 1.5;
     
     &:last-child {
-      margin-bottom: 0;            // Prevents extra trailing whitespace
+      margin-bottom: 0;
     }
   }
 
@@ -151,7 +150,7 @@ $border-color: #E2E8F0 !default;
   }
 }
 
-// Callout Variation: Note/Tip (Deep Teal/Blue)
+// Callout: note/tip (teal)
 .stat-callout.note-tip {
   background-color: #F0F7F9;
   border-left: 5px solid #006677;
@@ -164,7 +163,7 @@ $border-color: #E2E8F0 !default;
   p { color: #0C3E48; }
 }
 
-// Callout Variation: Example (Slate / Navy)
+// Callout: example (slate)
 .stat-callout.example {
   background-color: #F4F5F8;
   border-left: 5px solid #3B4B61;
@@ -177,7 +176,7 @@ $border-color: #E2E8F0 !default;
   p { color: #1E293B; }
 }
 
-// Callout Variation: Exercise (Emerald Green)
+// Callout: exercise (green)
 .stat-callout.exercise {
   background-color: #F1F9F4;
   border-left: 5px solid #1E6B3F;
@@ -190,7 +189,7 @@ $border-color: #E2E8F0 !default;
   p { color: #0F4022; }
 }
 
-// Callout Variation: Discussion Question (Harvard Crimson)
+// Callout: discussion (crimson)
 .stat-callout.discussion {
   background-color: #FDF3F4;
   border-left: 5px solid $harvard-crimson;
@@ -204,7 +203,7 @@ $border-color: #E2E8F0 !default;
 }
 
 // ==========================================
-// 5. Code & Syntax Highlight Aesthetics
+// 5. Code
 // ==========================================
 .reveal pre.code-wrapper {
   border-radius: 8px;
@@ -218,15 +217,7 @@ $border-color: #E2E8F0 !default;
   }
 }
 
-.reveal code {
-  font-family: $font-family-monospace;
-  background-color: #F1F1F4;
-  color: #D61A3C;
-  padding: 3px 6px;
-  border-radius: 4px;
-}
-
-// Dynamically hide only the logo and slide number when the title slide is active (.present)
+// Hide the logo and slide number while the title slide is shown
 .reveal:has(section.title-slide.present) .slide-logo,
 .reveal:has(section#title-slide.present) .slide-logo,
 .reveal:has(section.quarto-title-block.present) .slide-logo {
@@ -240,25 +231,25 @@ $border-color: #E2E8F0 !default;
 }
 
 // ==========================================
-// 6. Accessible High-Contrast Footer
+// 6. Footer
 // ==========================================
 .reveal .footer {
-  color: $body-color !important; // High contrast dark charcoal (#1E1E1E)
+  color: $body-color !important;
   font-weight: 500;
   
   a {
-    color: $harvard-crimson !important; // Harvard Crimson link (#A51C30)
-    text-decoration: underline !important; // Distinct link underline for accessibility
+    color: $harvard-crimson !important;
+    text-decoration: underline !important; // links are underlined, not only colored
     
     &:hover,
     &:focus {
-      color: #70101F !important; // Darker Crimson shade on hover/focus
+      color: #70101F !important; // darker crimson on hover/focus
     }
   }
 }
 
 // ==========================================
-// Blockquotes & Inline Code Adjustments
+// 7. Blockquotes and inline code
 // ==========================================
 .reveal blockquote {
   width: 90%;
@@ -270,23 +261,23 @@ $border-color: #E2E8F0 !default;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 
   p {
-    color: $body-color !important; // Forces high-contrast charcoal (#1E1E1E)
+    color: $body-color !important;
     font-style: italic;
     line-height: 1.6;
     margin: 0;
   }
 }
 
-// Update your existing inline code styling to improve contrast
+// Inline code: dark crimson on light gray (7.2:1)
 .reveal code {
   font-family: $font-family-monospace;
-  background-color: #E2E8F0;    // Darker, clear background
-  color: #8C1D40;               // Darker, high-contrast crimson (WCAG AAA)
+  background-color: #E2E8F0;
+  color: #8C1D40;
   padding: 3px 6px;
   border-radius: 4px;
 }
 // ==========================================
-// Accessible Tables
+// 8. Tables
 // ==========================================
 // Table captions are read by screen readers (they name the table when
 // navigating by table) but are hidden visually on slides, where the
@@ -307,4 +298,29 @@ $border-color: #E2E8F0 !default;
 // like the rest of the row so the visual layout matches the reading order.
 .reveal table tbody th[scope="row"] {
   text-align: left;
+}
+
+// ==========================================
+// 9. Links and keyboard focus
+// ==========================================
+// The default slide link color (#2a76dd) is 4.2:1 on the background and
+// links are not underlined. Use a darker blue (6.3:1) and underline links
+// so they do not rely on color alone. The footer and inverse slides set
+// their own link colors above (the footer is outside .slides).
+.reveal .slides a {
+  color: #0B5CAD;
+  text-decoration: underline;
+}
+
+.reveal .slides a:hover,
+.reveal .slides a:focus {
+  color: #07407A;
+}
+
+// Visible focus indicator for keyboard users
+.reveal a:focus-visible,
+.reveal button:focus-visible,
+.reveal [tabindex]:focus-visible {
+  outline: 3px solid #0B5CAD;
+  outline-offset: 2px;
 }

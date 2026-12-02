@@ -22,8 +22,9 @@ format:
     transition: fade
     width: 1280
     height: 720
+    include-after-body: a11y-revealjs.html
     title-slide-attributes:
-      data-background-image: "images/stat100-logo-rectangle.png"
+      data-background-image: "images/00-stat100-logo-rectangle.png"
       data-background-size: 10%
       data-background-position: 50% 85%
       data-aria-label: "STAT 100 course logo"
@@ -58,7 +59,7 @@ A model is a simplified representation of the real world.
 
 A **statistical model** uses data to map
 
-👉 inputs (explanatory variables) → output (response: a class or a prediction)
+<span aria-hidden="true">👉</span> inputs (explanatory variables) → output (response: a class or a prediction)
 
 and it includes uncertainty.
 
@@ -488,8 +489,8 @@ knitr::include_graphics("images/lec10b-tilted-open-pixelated.png")
 
 |Criteria | **Predicted: OPEN** | **Predicted: CLOSED** |
 | :--- | :--- | :--- |
-| **Actual: OPEN** | <span style="color:green; font-weight:bold;">_________</span><br/>**(True Positive)** | <span style="color:orange; font-weight:bold;">________</span><br/>**(False Negative)** |
-| **Actual: CLOSED**| <span style="color:red; font-weight:bold;">_______</span><br/>**(False Positive)** | <span style="color:green; font-weight:bold;">________</span><br/>**(True Negative)** |
+| **Actual: OPEN** | <span style="color:#1E6B3F; font-weight:bold;">_________</span><br/>**(True Positive)** | <span style="color:#B5560B; font-weight:bold;">________</span><br/>**(False Negative)** |
+| **Actual: CLOSED**| <span style="color:#A51C30; font-weight:bold;">_______</span><br/>**(False Positive)** | <span style="color:#1E6B3F; font-weight:bold;">________</span><br/>**(True Negative)** |
 
 **Accuracy** = (TP + TN) / total = ____
 
