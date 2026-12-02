@@ -126,6 +126,56 @@ Another worry in Week 1 was time.
 
 We said in Week 1: "We are here to help you on your __best__ days and your __worst__ days."
 
+## STAT 100 by the numbers
+
+```{r}
+#| echo: false
+assignments <- tibble(
+  type = c("Quizzes", "Section activities", "Homework",
+           "Team project milestones", "Exams"),
+  n = c(25, 13, 10, 4, 2)
+)
+n_assignments <- sum(assignments$n)
+```
+
+
+
+- __`r assignments$n[assignments$type == "Quizzes"]` quizzes__
+- __`r assignments$n[assignments$type == "Section activities"]` section activities__
+- __`r assignments$n[assignments$type == "Homework"]` homework assignments__
+- __`r assignments$n[assignments$type == "Team project milestones"]` team project milestones:__ data, introduction, proposal and EDA, and the final paper
+- __`r assignments$n[assignments$type == "Exams"]` exams:__ a midterm and a final
+
+## Our GitHub organization
+
+```{r}
+#| echo: false
+repos_total <- "1,185"   # all repositories in stat100-fa26 (includes course staff and students who dropped)
+n_students <- 87         # enrolled students
+n_teams <- 26            # team project teams
+repos_each <- 11         # weekly repositories per student
+```
+
+- __`r repos_total` repositories__ in our course organization
+- __`r repos_each` individual repositories__ for each of the `r n_students` of you, one for every week with GitHub work
+- __`r n_teams` teams__, each working together in shared team project repositories
+
+. . .
+
+Every one of them was a place where you practiced working like a data scientist.
+
+## Was it worth it?
+
+You worked hard: `r n_assignments` assignments and `r repos_total` repositories.
+
+. . .
+
+Was the challenge worth it?
+
+. . .
+
+Think about the week 1 worries: math, coding, technology, time. Look at what you can do now.
+
 ## Learning effort
 
 ```{r}
